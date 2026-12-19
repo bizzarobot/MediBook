@@ -11,6 +11,29 @@ namespace MediBook
             InitializeComponent();
         }
 
+        private void lnkSignup_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            OpenScreen(new SignUpForm());
+        }
+
+        private void OpenScreen(Form screen)
+        {
+            txtPassword.Clear();
+            Hide();
+            try
+            {
+                using (screen)
+                {
+                    screen.ShowDialog();
+                }
+            }
+            finally
+            {
+                Show();
+                txtUsername.Focus();
+            }
+        }
+
         private void btnLogin_Click(object sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();
@@ -31,6 +54,7 @@ namespace MediBook
 
             try
             {
+                string role;
                 using (SqlConnection con = DatabaseConnection.GetConnection())
                 {
                     con.Open();
@@ -50,18 +74,23 @@ namespace MediBook
 
                         object result = cmd.ExecuteScalar();
 
-                        if (result != null)
-                        {
-                            string role = result.ToString();
-
-                            MessageBox.Show("Login successful! Role: " + role);
-                        }
-                        else
+                        if (result == null)
                         {
                             MessageBox.Show("Invalid username or password.");
+                            return;
                         }
+
+                        role = result.ToString();
                     }
                 }
+
+                // Release the database connection before opening a dashboard.
+                if (role == "Admin")
+                    OpenScreen(new AdminForm());
+                else if (role == "Patient")
+                    OpenScreen(new PatientForm(username));
+                else
+                    MessageBox.Show("Unknown account role.");
             }
             catch (Exception ex)
             {

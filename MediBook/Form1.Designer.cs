@@ -118,6 +118,7 @@
             this.lnkSignup.Name = "lnkSignup";
             this.lnkSignup.Size = new System.Drawing.Size(133, 20);
             this.lnkSignup.TabIndex = 6;
+            this.lnkSignup.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkSignup_LinkClicked);
             this.lnkSignup.TabStop = true;
             this.lnkSignup.Text = "New here? Sign up";
             this.lnkSignup.VisitedLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(148)))), ((int)(((byte)(136)))));

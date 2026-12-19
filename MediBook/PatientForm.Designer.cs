@@ -2,38 +2,543 @@
 {
     partial class PatientForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
+            if (disposing && components != null)
                 components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "PatientForm";
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.lblBrand = new System.Windows.Forms.Label();
+            this.lblWelcome = new System.Windows.Forms.Label();
+            this.btnProfile = new System.Windows.Forms.Button();
+            this.btnLogout = new System.Windows.Forms.Button();
+            this.pnlHome = new System.Windows.Forms.Panel();
+            this.lblBookingHeading = new System.Windows.Forms.Label();
+            this.lblDoctorCaption = new System.Windows.Forms.Label();
+            this.cmbDoctor = new System.Windows.Forms.ComboBox();
+            this.lblAvailableSlotsCaption = new System.Windows.Forms.Label();
+            this.cmbAvailableSlots = new System.Windows.Forms.ComboBox();
+            this.lblSpecialty = new System.Windows.Forms.Label();
+            this.lblFee = new System.Windows.Forms.Label();
+            this.btnBookAppointment = new System.Windows.Forms.Button();
+            this.lblHistoryHeading = new System.Windows.Forms.Label();
+            this.dgvMyAppointments = new System.Windows.Forms.DataGridView();
+            this.colMyAppointmentsAppointmentId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMyAppointmentsDoctor = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMyAppointmentsSpecialty = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMyAppointmentsSlotDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMyAppointmentsSlotTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMyAppointmentsStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnCancelAppointment = new System.Windows.Forms.Button();
+            this.btnRefresh = new System.Windows.Forms.Button();
+            this.pnlProfile = new System.Windows.Forms.Panel();
+            this.lblProfileHeading = new System.Windows.Forms.Label();
+            this.lblFullNameCaption = new System.Windows.Forms.Label();
+            this.txtFullName = new System.Windows.Forms.TextBox();
+            this.lblAgeCaption = new System.Windows.Forms.Label();
+            this.txtAge = new System.Windows.Forms.TextBox();
+            this.lblGenderCaption = new System.Windows.Forms.Label();
+            this.cmbGender = new System.Windows.Forms.ComboBox();
+            this.lblPhoneCaption = new System.Windows.Forms.Label();
+            this.txtPhone = new System.Windows.Forms.TextBox();
+            this.lblEmailCaption = new System.Windows.Forms.Label();
+            this.txtEmail = new System.Windows.Forms.TextBox();
+            this.btnSaveChanges = new System.Windows.Forms.Button();
+            this.btnBack = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvMyAppointments)).BeginInit();
+            this.SuspendLayout();
+            this.pnlHeader.SuspendLayout();
+            this.pnlHome.SuspendLayout();
+            this.pnlProfile.SuspendLayout();
+            // pnlHeader
+            this.pnlHeader.Name = "pnlHeader";
+            this.pnlHeader.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeader.Size = new System.Drawing.Size(832, 74);
+            this.pnlHeader.TabIndex = 0;
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            // lblBrand
+            this.lblBrand.Name = "lblBrand";
+            this.lblBrand.Location = new System.Drawing.Point(24, 10);
+            this.lblBrand.Size = new System.Drawing.Size(195, 51);
+            this.lblBrand.TabIndex = 0;
+            this.lblBrand.Text = "MediBook";
+            this.lblBrand.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
+            this.lblBrand.ForeColor = System.Drawing.Color.FromArgb(15, 118, 110);
+            this.lblBrand.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // lblWelcome
+            this.lblWelcome.Name = "lblWelcome";
+            this.lblWelcome.Location = new System.Drawing.Point(230, 18);
+            this.lblWelcome.Size = new System.Drawing.Size(300, 37);
+            this.lblWelcome.TabIndex = 1;
+            this.lblWelcome.Text = "Welcome";
+            this.lblWelcome.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular);
+            this.lblWelcome.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblWelcome.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // btnProfile
+            this.btnProfile.Name = "btnProfile";
+            this.btnProfile.Location = new System.Drawing.Point(554, 16);
+            this.btnProfile.Size = new System.Drawing.Size(133, 41);
+            this.btnProfile.TabIndex = 2;
+            this.btnProfile.Text = "My profile";
+            this.btnProfile.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.btnProfile.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.btnProfile.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
+            this.btnProfile.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnProfile.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnProfile.UseVisualStyleBackColor = false;
+            this.btnProfile.FlatAppearance.BorderSize = 0;
+            this.btnProfile.Click += new System.EventHandler(this.btnProfile_Click);
+            // btnLogout
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.Location = new System.Drawing.Point(699, 16);
+            this.btnLogout.Size = new System.Drawing.Size(109, 41);
+            this.btnLogout.TabIndex = 3;
+            this.btnLogout.Text = "Log out";
+            this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.btnLogout.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.btnLogout.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogout.UseVisualStyleBackColor = false;
+            this.btnLogout.FlatAppearance.BorderSize = 0;
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            // pnlHome
+            this.pnlHome.Name = "pnlHome";
+            this.pnlHome.Location = new System.Drawing.Point(0, 74);
+            this.pnlHome.Size = new System.Drawing.Size(832, 548);
+            this.pnlHome.TabIndex = 1;
+            this.pnlHome.BackColor = System.Drawing.Color.FromArgb(240, 244, 248);
+            // lblBookingHeading
+            this.lblBookingHeading.Name = "lblBookingHeading";
+            this.lblBookingHeading.Location = new System.Drawing.Point(24, 6);
+            this.lblBookingHeading.Size = new System.Drawing.Size(600, 51);
+            this.lblBookingHeading.TabIndex = 0;
+            this.lblBookingHeading.Text = "Book appointment";
+            this.lblBookingHeading.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
+            this.lblBookingHeading.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblBookingHeading.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // lblDoctorCaption
+            this.lblDoctorCaption.Name = "lblDoctorCaption";
+            this.lblDoctorCaption.Location = new System.Drawing.Point(24, 62);
+            this.lblDoctorCaption.Size = new System.Drawing.Size(369, 26);
+            this.lblDoctorCaption.TabIndex = 1;
+            this.lblDoctorCaption.Text = "Doctor";
+            this.lblDoctorCaption.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.lblDoctorCaption.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblDoctorCaption.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // cmbDoctor
+            this.cmbDoctor.Name = "cmbDoctor";
+            this.cmbDoctor.Location = new System.Drawing.Point(24, 91);
+            this.cmbDoctor.Size = new System.Drawing.Size(369, 28);
+            this.cmbDoctor.TabIndex = 2;
+            this.cmbDoctor.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.cmbDoctor.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.cmbDoctor.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.cmbDoctor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            // lblAvailableSlotsCaption
+            this.lblAvailableSlotsCaption.Name = "lblAvailableSlotsCaption";
+            this.lblAvailableSlotsCaption.Location = new System.Drawing.Point(413, 62);
+            this.lblAvailableSlotsCaption.Size = new System.Drawing.Size(395, 26);
+            this.lblAvailableSlotsCaption.TabIndex = 3;
+            this.lblAvailableSlotsCaption.Text = "Available slots (date and time)";
+            this.lblAvailableSlotsCaption.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.lblAvailableSlotsCaption.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblAvailableSlotsCaption.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // cmbAvailableSlots
+            this.cmbAvailableSlots.Name = "cmbAvailableSlots";
+            this.cmbAvailableSlots.Location = new System.Drawing.Point(413, 91);
+            this.cmbAvailableSlots.Size = new System.Drawing.Size(395, 28);
+            this.cmbAvailableSlots.TabIndex = 4;
+            this.cmbAvailableSlots.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.cmbAvailableSlots.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.cmbAvailableSlots.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.cmbAvailableSlots.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            // lblSpecialty
+            this.lblSpecialty.Name = "lblSpecialty";
+            this.lblSpecialty.Location = new System.Drawing.Point(24, 130);
+            this.lblSpecialty.Size = new System.Drawing.Size(369, 26);
+            this.lblSpecialty.TabIndex = 5;
+            this.lblSpecialty.Text = "Specialty: \u2014";
+            this.lblSpecialty.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.lblSpecialty.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblSpecialty.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // lblFee
+            this.lblFee.Name = "lblFee";
+            this.lblFee.Location = new System.Drawing.Point(413, 130);
+            this.lblFee.Size = new System.Drawing.Size(395, 26);
+            this.lblFee.TabIndex = 6;
+            this.lblFee.Text = "Consultation fee: \u2014";
+            this.lblFee.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.lblFee.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblFee.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // btnBookAppointment
+            this.btnBookAppointment.Name = "btnBookAppointment";
+            this.btnBookAppointment.Location = new System.Drawing.Point(24, 170);
+            this.btnBookAppointment.Size = new System.Drawing.Size(784, 45);
+            this.btnBookAppointment.TabIndex = 7;
+            this.btnBookAppointment.Text = "Book appointment";
+            this.btnBookAppointment.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.btnBookAppointment.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.btnBookAppointment.BackColor = System.Drawing.Color.FromArgb(13, 148, 136);
+            this.btnBookAppointment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBookAppointment.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnBookAppointment.UseVisualStyleBackColor = false;
+            this.btnBookAppointment.FlatAppearance.BorderSize = 0;
+            this.btnBookAppointment.Click += new System.EventHandler(this.btnBookAppointment_Click);
+            // lblHistoryHeading
+            this.lblHistoryHeading.Name = "lblHistoryHeading";
+            this.lblHistoryHeading.Location = new System.Drawing.Point(24, 225);
+            this.lblHistoryHeading.Size = new System.Drawing.Size(470, 51);
+            this.lblHistoryHeading.TabIndex = 8;
+            this.lblHistoryHeading.Text = "My appointments";
+            this.lblHistoryHeading.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
+            this.lblHistoryHeading.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblHistoryHeading.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // dgvMyAppointments
+            this.dgvMyAppointments.Name = "dgvMyAppointments";
+            this.dgvMyAppointments.Location = new System.Drawing.Point(24, 282);
+            this.dgvMyAppointments.Size = new System.Drawing.Size(784, 181);
+            this.dgvMyAppointments.TabIndex = 9;
+            this.dgvMyAppointments.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.dgvMyAppointments.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.dgvMyAppointments.BackgroundColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.dgvMyAppointments.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvMyAppointments.RowHeadersVisible = false;
+            this.dgvMyAppointments.ReadOnly = true;
+            this.dgvMyAppointments.AllowUserToAddRows = false;
+            this.dgvMyAppointments.AllowUserToDeleteRows = false;
+            this.dgvMyAppointments.MultiSelect = false;
+            this.dgvMyAppointments.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvMyAppointments.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvMyAppointments.EnableHeadersVisualStyles = false;
+            this.dgvMyAppointments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvMyAppointments.ColumnHeadersHeight = 42;
+            this.dgvMyAppointments.GridColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.dgvMyAppointments.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dgvMyAppointments.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dgvMyAppointments.RowTemplate.Height = 34;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(13, 148, 136);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(13, 148, 136);
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.dgvMyAppointments.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(204, 251, 241);
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
+            this.dgvMyAppointments.RowsDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(245, 250, 251);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(204, 251, 241);
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
+            this.dgvMyAppointments.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
+            this.colMyAppointmentsAppointmentId.Name = "colMyAppointmentsAppointmentId";
+            this.colMyAppointmentsAppointmentId.HeaderText = "Appointment ID";
+            this.colMyAppointmentsAppointmentId.DataPropertyName = "AppointmentId";
+            this.colMyAppointmentsAppointmentId.FillWeight = 20F;
+            this.colMyAppointmentsAppointmentId.ReadOnly = true;
+            this.colMyAppointmentsAppointmentId.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colMyAppointmentsDoctor.Name = "colMyAppointmentsDoctor";
+            this.colMyAppointmentsDoctor.HeaderText = "Doctor";
+            this.colMyAppointmentsDoctor.DataPropertyName = "Doctor";
+            this.colMyAppointmentsDoctor.FillWeight = 18F;
+            this.colMyAppointmentsDoctor.ReadOnly = true;
+            this.colMyAppointmentsDoctor.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colMyAppointmentsSpecialty.Name = "colMyAppointmentsSpecialty";
+            this.colMyAppointmentsSpecialty.HeaderText = "Specialty";
+            this.colMyAppointmentsSpecialty.DataPropertyName = "Specialty";
+            this.colMyAppointmentsSpecialty.FillWeight = 19F;
+            this.colMyAppointmentsSpecialty.ReadOnly = true;
+            this.colMyAppointmentsSpecialty.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colMyAppointmentsSlotDate.Name = "colMyAppointmentsSlotDate";
+            this.colMyAppointmentsSlotDate.HeaderText = "Date";
+            this.colMyAppointmentsSlotDate.DataPropertyName = "SlotDate";
+            this.colMyAppointmentsSlotDate.FillWeight = 15F;
+            this.colMyAppointmentsSlotDate.ReadOnly = true;
+            this.colMyAppointmentsSlotDate.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colMyAppointmentsSlotTime.Name = "colMyAppointmentsSlotTime";
+            this.colMyAppointmentsSlotTime.HeaderText = "Time";
+            this.colMyAppointmentsSlotTime.DataPropertyName = "SlotTime";
+            this.colMyAppointmentsSlotTime.FillWeight = 13F;
+            this.colMyAppointmentsSlotTime.ReadOnly = true;
+            this.colMyAppointmentsSlotTime.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colMyAppointmentsStatus.Name = "colMyAppointmentsStatus";
+            this.colMyAppointmentsStatus.HeaderText = "Status";
+            this.colMyAppointmentsStatus.DataPropertyName = "Status";
+            this.colMyAppointmentsStatus.FillWeight = 15F;
+            this.colMyAppointmentsStatus.ReadOnly = true;
+            this.colMyAppointmentsStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.dgvMyAppointments.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colMyAppointmentsAppointmentId, this.colMyAppointmentsDoctor, this.colMyAppointmentsSpecialty, this.colMyAppointmentsSlotDate, this.colMyAppointmentsSlotTime, this.colMyAppointmentsStatus });
+            // btnCancelAppointment
+            this.btnCancelAppointment.Name = "btnCancelAppointment";
+            this.btnCancelAppointment.Location = new System.Drawing.Point(24, 482);
+            this.btnCancelAppointment.Size = new System.Drawing.Size(218, 41);
+            this.btnCancelAppointment.TabIndex = 10;
+            this.btnCancelAppointment.Text = "Cancel appointment";
+            this.btnCancelAppointment.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.btnCancelAppointment.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.btnCancelAppointment.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
+            this.btnCancelAppointment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancelAppointment.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCancelAppointment.UseVisualStyleBackColor = false;
+            this.btnCancelAppointment.FlatAppearance.BorderSize = 0;
+            this.btnCancelAppointment.Click += new System.EventHandler(this.btnCancelAppointment_Click);
+            // btnRefresh
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Location = new System.Drawing.Point(679, 482);
+            this.btnRefresh.Size = new System.Drawing.Size(129, 41);
+            this.btnRefresh.TabIndex = 11;
+            this.btnRefresh.Text = "Refresh";
+            this.btnRefresh.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.btnRefresh.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.btnRefresh.BackColor = System.Drawing.Color.FromArgb(15, 118, 110);
+            this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRefresh.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRefresh.UseVisualStyleBackColor = false;
+            this.btnRefresh.FlatAppearance.BorderSize = 0;
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
+            // pnlProfile
+            this.pnlProfile.Name = "pnlProfile";
+            this.pnlProfile.Location = new System.Drawing.Point(0, 74);
+            this.pnlProfile.Size = new System.Drawing.Size(832, 548);
+            this.pnlProfile.TabIndex = 2;
+            this.pnlProfile.BackColor = System.Drawing.Color.FromArgb(240, 244, 248);
+            this.pnlProfile.Visible = false;
+            // lblProfileHeading
+            this.lblProfileHeading.Name = "lblProfileHeading";
+            this.lblProfileHeading.Location = new System.Drawing.Point(24, 12);
+            this.lblProfileHeading.Size = new System.Drawing.Size(500, 51);
+            this.lblProfileHeading.TabIndex = 0;
+            this.lblProfileHeading.Text = "My profile";
+            this.lblProfileHeading.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblProfileHeading.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblProfileHeading.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // lblFullNameCaption
+            this.lblFullNameCaption.Name = "lblFullNameCaption";
+            this.lblFullNameCaption.Location = new System.Drawing.Point(24, 80);
+            this.lblFullNameCaption.Size = new System.Drawing.Size(784, 26);
+            this.lblFullNameCaption.TabIndex = 1;
+            this.lblFullNameCaption.Text = "Full name";
+            this.lblFullNameCaption.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.lblFullNameCaption.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblFullNameCaption.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // txtFullName
+            this.txtFullName.Name = "txtFullName";
+            this.txtFullName.Location = new System.Drawing.Point(24, 109);
+            this.txtFullName.Size = new System.Drawing.Size(784, 28);
+            this.txtFullName.TabIndex = 2;
+            this.txtFullName.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.txtFullName.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.txtFullName.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.txtFullName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtFullName.MaxLength = 100;
+            // lblAgeCaption
+            this.lblAgeCaption.Name = "lblAgeCaption";
+            this.lblAgeCaption.Location = new System.Drawing.Point(24, 163);
+            this.lblAgeCaption.Size = new System.Drawing.Size(369, 26);
+            this.lblAgeCaption.TabIndex = 3;
+            this.lblAgeCaption.Text = "Age";
+            this.lblAgeCaption.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.lblAgeCaption.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblAgeCaption.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // txtAge
+            this.txtAge.Name = "txtAge";
+            this.txtAge.Location = new System.Drawing.Point(24, 192);
+            this.txtAge.Size = new System.Drawing.Size(369, 28);
+            this.txtAge.TabIndex = 4;
+            this.txtAge.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.txtAge.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.txtAge.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.txtAge.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtAge.MaxLength = 3;
+            // lblGenderCaption
+            this.lblGenderCaption.Name = "lblGenderCaption";
+            this.lblGenderCaption.Location = new System.Drawing.Point(413, 163);
+            this.lblGenderCaption.Size = new System.Drawing.Size(395, 26);
+            this.lblGenderCaption.TabIndex = 5;
+            this.lblGenderCaption.Text = "Gender";
+            this.lblGenderCaption.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.lblGenderCaption.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblGenderCaption.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // cmbGender
+            this.cmbGender.Name = "cmbGender";
+            this.cmbGender.Location = new System.Drawing.Point(413, 192);
+            this.cmbGender.Size = new System.Drawing.Size(395, 28);
+            this.cmbGender.TabIndex = 6;
+            this.cmbGender.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.cmbGender.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.cmbGender.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.cmbGender.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbGender.Items.AddRange(new object[] { "Male", "Female", "Other" });
+            // lblPhoneCaption
+            this.lblPhoneCaption.Name = "lblPhoneCaption";
+            this.lblPhoneCaption.Location = new System.Drawing.Point(24, 246);
+            this.lblPhoneCaption.Size = new System.Drawing.Size(369, 26);
+            this.lblPhoneCaption.TabIndex = 7;
+            this.lblPhoneCaption.Text = "Phone";
+            this.lblPhoneCaption.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.lblPhoneCaption.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblPhoneCaption.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // txtPhone
+            this.txtPhone.Name = "txtPhone";
+            this.txtPhone.Location = new System.Drawing.Point(24, 275);
+            this.txtPhone.Size = new System.Drawing.Size(369, 28);
+            this.txtPhone.TabIndex = 8;
+            this.txtPhone.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.txtPhone.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.txtPhone.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.txtPhone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPhone.MaxLength = 11;
+            // lblEmailCaption
+            this.lblEmailCaption.Name = "lblEmailCaption";
+            this.lblEmailCaption.Location = new System.Drawing.Point(413, 246);
+            this.lblEmailCaption.Size = new System.Drawing.Size(395, 26);
+            this.lblEmailCaption.TabIndex = 9;
+            this.lblEmailCaption.Text = "Email";
+            this.lblEmailCaption.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.lblEmailCaption.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblEmailCaption.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // txtEmail
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.Location = new System.Drawing.Point(413, 275);
+            this.txtEmail.Size = new System.Drawing.Size(395, 28);
+            this.txtEmail.TabIndex = 10;
+            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.txtEmail.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.txtEmail.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtEmail.MaxLength = 100;
+            // btnSaveChanges
+            this.btnSaveChanges.Name = "btnSaveChanges";
+            this.btnSaveChanges.Location = new System.Drawing.Point(24, 344);
+            this.btnSaveChanges.Size = new System.Drawing.Size(201, 41);
+            this.btnSaveChanges.TabIndex = 11;
+            this.btnSaveChanges.Text = "Save changes";
+            this.btnSaveChanges.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.btnSaveChanges.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.btnSaveChanges.BackColor = System.Drawing.Color.FromArgb(13, 148, 136);
+            this.btnSaveChanges.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSaveChanges.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSaveChanges.UseVisualStyleBackColor = false;
+            this.btnSaveChanges.FlatAppearance.BorderSize = 0;
+            this.btnSaveChanges.Click += new System.EventHandler(this.btnSaveChanges_Click);
+            // btnBack
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Location = new System.Drawing.Point(240, 344);
+            this.btnBack.Size = new System.Drawing.Size(122, 41);
+            this.btnBack.TabIndex = 12;
+            this.btnBack.Text = "Back";
+            this.btnBack.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
+            this.btnBack.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.btnBack.BackColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBack.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.FlatAppearance.BorderSize = 0;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
+            this.Controls.Add(this.pnlHeader);
+            this.Controls.Add(this.pnlHome);
+            this.Controls.Add(this.pnlProfile);
+            this.pnlHeader.Controls.Add(this.lblBrand);
+            this.pnlHeader.Controls.Add(this.lblWelcome);
+            this.pnlHeader.Controls.Add(this.btnProfile);
+            this.pnlHeader.Controls.Add(this.btnLogout);
+            this.pnlHome.Controls.Add(this.lblBookingHeading);
+            this.pnlHome.Controls.Add(this.lblDoctorCaption);
+            this.pnlHome.Controls.Add(this.cmbDoctor);
+            this.pnlHome.Controls.Add(this.lblAvailableSlotsCaption);
+            this.pnlHome.Controls.Add(this.cmbAvailableSlots);
+            this.pnlHome.Controls.Add(this.lblSpecialty);
+            this.pnlHome.Controls.Add(this.lblFee);
+            this.pnlHome.Controls.Add(this.btnBookAppointment);
+            this.pnlHome.Controls.Add(this.lblHistoryHeading);
+            this.pnlHome.Controls.Add(this.dgvMyAppointments);
+            this.pnlHome.Controls.Add(this.btnCancelAppointment);
+            this.pnlHome.Controls.Add(this.btnRefresh);
+            this.pnlProfile.Controls.Add(this.lblProfileHeading);
+            this.pnlProfile.Controls.Add(this.lblFullNameCaption);
+            this.pnlProfile.Controls.Add(this.txtFullName);
+            this.pnlProfile.Controls.Add(this.lblAgeCaption);
+            this.pnlProfile.Controls.Add(this.txtAge);
+            this.pnlProfile.Controls.Add(this.lblGenderCaption);
+            this.pnlProfile.Controls.Add(this.cmbGender);
+            this.pnlProfile.Controls.Add(this.lblPhoneCaption);
+            this.pnlProfile.Controls.Add(this.txtPhone);
+            this.pnlProfile.Controls.Add(this.lblEmailCaption);
+            this.pnlProfile.Controls.Add(this.txtEmail);
+            this.pnlProfile.Controls.Add(this.btnSaveChanges);
+            this.pnlProfile.Controls.Add(this.btnBack);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.FromArgb(240, 244, 248);
+            this.ClientSize = new System.Drawing.Size(832, 622);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.Name = "PatientForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "MediBook - Patient";
+            ((System.ComponentModel.ISupportInitialize)(this.dgvMyAppointments)).EndInit();
+            this.pnlProfile.ResumeLayout(false);
+            this.pnlProfile.PerformLayout();
+            this.pnlHome.ResumeLayout(false);
+            this.pnlHome.PerformLayout();
+            this.pnlHeader.ResumeLayout(false);
+            this.pnlHeader.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
         }
-
         #endregion
+
+        private System.Windows.Forms.Panel pnlHeader;
+        private System.Windows.Forms.Label lblBrand;
+        private System.Windows.Forms.Label lblWelcome;
+        private System.Windows.Forms.Button btnProfile;
+        private System.Windows.Forms.Button btnLogout;
+        private System.Windows.Forms.Panel pnlHome;
+        private System.Windows.Forms.Label lblBookingHeading;
+        private System.Windows.Forms.Label lblDoctorCaption;
+        private System.Windows.Forms.ComboBox cmbDoctor;
+        private System.Windows.Forms.Label lblAvailableSlotsCaption;
+        private System.Windows.Forms.ComboBox cmbAvailableSlots;
+        private System.Windows.Forms.Label lblSpecialty;
+        private System.Windows.Forms.Label lblFee;
+        private System.Windows.Forms.Button btnBookAppointment;
+        private System.Windows.Forms.Label lblHistoryHeading;
+        private System.Windows.Forms.DataGridView dgvMyAppointments;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colMyAppointmentsAppointmentId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colMyAppointmentsDoctor;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colMyAppointmentsSpecialty;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colMyAppointmentsSlotDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colMyAppointmentsSlotTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colMyAppointmentsStatus;
+        private System.Windows.Forms.Button btnCancelAppointment;
+        private System.Windows.Forms.Button btnRefresh;
+        private System.Windows.Forms.Panel pnlProfile;
+        private System.Windows.Forms.Label lblProfileHeading;
+        private System.Windows.Forms.Label lblFullNameCaption;
+        private System.Windows.Forms.TextBox txtFullName;
+        private System.Windows.Forms.Label lblAgeCaption;
+        private System.Windows.Forms.TextBox txtAge;
+        private System.Windows.Forms.Label lblGenderCaption;
+        private System.Windows.Forms.ComboBox cmbGender;
+        private System.Windows.Forms.Label lblPhoneCaption;
+        private System.Windows.Forms.TextBox txtPhone;
+        private System.Windows.Forms.Label lblEmailCaption;
+        private System.Windows.Forms.TextBox txtEmail;
+        private System.Windows.Forms.Button btnSaveChanges;
+        private System.Windows.Forms.Button btnBack;
     }
 }
