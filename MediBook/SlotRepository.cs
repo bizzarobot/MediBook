@@ -1,0 +1,103 @@
+﻿using System;
+using System.Data;
+using System.Data.SqlClient;
+
+namespace MediBook
+{
+    internal class SlotRepository
+    {
+        public bool Delete(int slotId)
+        {
+            using (SqlConnection con = DatabaseConnection.GetConnection())
+            {
+                con.Open();
+
+                string query = @"DELETE FROM Slots
+                         WHERE SlotId = @SlotId
+                         AND IsBooked = 0
+                         AND NOT EXISTS (
+                             SELECT 1 FROM Appointments
+                             WHERE SlotId = @SlotId
+                         )";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@SlotId", slotId);
+
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
+        }
+        public DataTable GetAll()
+        {
+            using (SqlConnection con = DatabaseConnection.GetConnection())
+            {
+                string query = @"SELECT s.SlotId, s.DoctorId,
+                                 d.FullName, s.SlotDate,
+                                 s.SlotTime, s.IsBooked
+                                 FROM Slots s
+                                 INNER JOIN Doctors d
+                                 ON s.DoctorId = d.DoctorId
+                                 ORDER BY s.SlotDate, s.SlotId";
+
+                using (SqlDataAdapter adapter =
+                       new SqlDataAdapter(query, con))
+                {
+                    DataTable table = new DataTable();
+                    adapter.Fill(table);
+                    return table;
+                }
+            }
+        }
+        public bool Update(int slotId, int doctorId,
+                   DateTime date, string time)
+        {
+            using (SqlConnection con = DatabaseConnection.GetConnection())
+            {
+                con.Open();
+
+                string query = @"UPDATE Slots
+                         SET DoctorId = @DoctorId,
+                             SlotDate = @SlotDate,
+                             SlotTime = @SlotTime
+                         WHERE SlotId = @SlotId
+                         AND IsBooked = 0
+                         AND NOT EXISTS (
+                             SELECT 1 FROM Appointments
+                             WHERE SlotId = @SlotId
+                         )";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@SlotId", slotId);
+                    cmd.Parameters.AddWithValue("@DoctorId", doctorId);
+                    cmd.Parameters.Add("@SlotDate", SqlDbType.Date).Value = date.Date;
+                    cmd.Parameters.AddWithValue("@SlotTime", time);
+
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
+        }
+        public void Add(int doctorId, DateTime date, string time)
+        {
+            using (SqlConnection con = DatabaseConnection.GetConnection())
+            {
+                con.Open();
+
+                string query = @"INSERT INTO Slots
+                                 (DoctorId, SlotDate, SlotTime)
+                                 VALUES
+                                 (@DoctorId, @SlotDate, @SlotTime)";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@DoctorId", doctorId);
+                    cmd.Parameters.Add("@SlotDate", SqlDbType.Date).Value = date.Date;
+                    cmd.Parameters.AddWithValue("@SlotTime", time);
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+    }
+}

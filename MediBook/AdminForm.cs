@@ -9,8 +9,25 @@ namespace MediBook
         public AdminForm()
         {
             InitializeComponent();
+
             dgvDoctors.CellClick += dgvDoctors_CellClick;
+            dgvSlots.CellClick += dgvSlots_CellClick;
             txtDoctorSearch.TextChanged += txtDoctorSearch_TextChanged;
+
+            cmbSlotTime.Items.Clear();
+
+            cmbSlotTime.Items.AddRange(new object[]
+            {
+        "09:00 AM",
+        "10:00 AM",
+        "11:00 AM",
+        "12:00 PM",
+        "01:00 PM",
+        "02:00 PM",
+        "03:00 PM",
+        "04:00 PM",
+        "05:00 PM"
+            });
         }
         private void dgvDoctors_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -47,6 +64,57 @@ namespace MediBook
                 "Phone LIKE '%" + search + "%'";
 
             dgvDoctors.ClearSelection();
+        }
+        private void LoadSlotDoctors()
+        {
+            DoctorRepository repository = new DoctorRepository();
+
+            cmbSlotDoctor.DataSource = repository.GetAll();
+            cmbSlotDoctor.DisplayMember = "FullName";
+            cmbSlotDoctor.ValueMember = "DoctorId";
+            cmbSlotDoctor.SelectedIndex = -1;
+        }
+        private void dgvSlots_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+
+            DataGridViewRow row = dgvSlots.Rows[e.RowIndex];
+            DataRowView data = row.DataBoundItem as DataRowView;
+
+            if (data == null)
+            {
+                return;
+            }
+
+            cmbSlotDoctor.SelectedValue = data["DoctorId"];
+
+            dtpSlotDate.Value = Convert.ToDateTime(data["SlotDate"]);
+
+            cmbSlotTime.SelectedItem = data["SlotTime"].ToString();
+        }
+        private void LoadSlots()
+        {
+            try
+            {
+                SlotRepository repository = new SlotRepository();
+
+                dgvSlots.AutoGenerateColumns = false;
+
+                dgvSlots.Columns[0].DataPropertyName = "SlotId";
+                dgvSlots.Columns[1].DataPropertyName = "FullName";
+                dgvSlots.Columns[2].DataPropertyName = "SlotDate";
+                dgvSlots.Columns[3].DataPropertyName = "SlotTime";
+                dgvSlots.Columns[4].DataPropertyName = "IsBooked";
+
+                dgvSlots.DataSource = repository.GetAll();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
         private void LoadDoctors()
         {
@@ -100,6 +168,8 @@ namespace MediBook
         private void btnSlots_Click(object sender, EventArgs e)
         {
             ShowSection(pnlSlots, btnSlots);
+            LoadSlotDoctors();
+            LoadSlots();
         }
 
         private void btnAppointments_Click(object sender, EventArgs e)
@@ -268,20 +338,138 @@ namespace MediBook
 
         private void btnAddSlot_Click(object sender, EventArgs e)
         {
-            // TODO: Add
-            MessageBox.Show("This action needs database logic. No changes were made.", "MediBook");
+            if (cmbSlotDoctor.SelectedIndex == -1 ||
+                cmbSlotTime.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a doctor and time.");
+                return;
+            }
+
+            int doctorId = Convert.ToInt32(cmbSlotDoctor.SelectedValue);
+            DateTime date = dtpSlotDate.Value.Date;
+            string time = cmbSlotTime.Text;
+
+            if (date < DateTime.Today)
+            {
+                MessageBox.Show("Please select a valid future or today's date.");
+                return;
+            }
+
+            try
+            {
+                SlotRepository repository = new SlotRepository();
+
+                repository.Add(doctorId, date, time);
+
+                LoadSlots();
+
+                MessageBox.Show("Slot added successfully!");
+
+                btnClearSlot_Click(sender, e);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void btnUpdateSlot_Click(object sender, EventArgs e)
         {
-            // TODO: Update
-            MessageBox.Show("This action needs database logic. No changes were made.", "MediBook");
+            if (dgvSlots.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a slot.");
+                return;
+            }
+
+            if (cmbSlotDoctor.SelectedIndex == -1 ||
+                cmbSlotTime.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a doctor and time.");
+                return;
+            }
+
+            int slotId = Convert.ToInt32(
+                dgvSlots.SelectedRows[0].Cells[0].Value);
+
+            int doctorId = Convert.ToInt32(cmbSlotDoctor.SelectedValue);
+            DateTime date = dtpSlotDate.Value.Date;
+            string time = cmbSlotTime.Text;
+
+            if (date < DateTime.Today)
+            {
+                MessageBox.Show("Please select a valid date.");
+                return;
+            }
+
+            try
+            {
+                SlotRepository repository = new SlotRepository();
+
+                bool updated = repository.Update(
+                    slotId, doctorId, date, time);
+
+                if (updated)
+                {
+                    LoadSlots();
+
+                    MessageBox.Show("Slot updated successfully!");
+
+                    btnClearSlot_Click(sender, e);
+                }
+                else
+                {
+                    MessageBox.Show("This slot cannot be modified.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void btnDeleteSlot_Click(object sender, EventArgs e)
         {
-            // TODO: Delete
-            MessageBox.Show("This action needs database logic. No changes were made.", "MediBook");
+            if (dgvSlots.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a slot.");
+                return;
+            }
+
+            int slotId = Convert.ToInt32(
+                dgvSlots.SelectedRows[0].Cells[0].Value);
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete this slot?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                SlotRepository repository = new SlotRepository();
+
+                if (repository.Delete(slotId))
+                {
+                    LoadSlots();
+
+                    btnClearSlot_Click(sender, e);
+
+                    MessageBox.Show("Slot deleted successfully!");
+                }
+                else
+                {
+                    MessageBox.Show("This slot cannot be deleted.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void btnClearSlot_Click(object sender, EventArgs e)
