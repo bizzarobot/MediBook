@@ -28,6 +28,32 @@ namespace MediBook
                 }
             }
         }
+        public DataTable GetAvailable(int doctorId)
+        {
+            using (SqlConnection con = DatabaseConnection.GetConnection())
+            {
+                string query = @"SELECT SlotId,
+                         CONVERT(VARCHAR(10), SlotDate, 23)
+                         + ' | ' + SlotTime AS SlotDetails
+                         FROM Slots
+                         WHERE DoctorId = @DoctorId
+                         AND IsBooked = 0
+                         AND SlotDate >= CAST(GETDATE() AS DATE)
+                         ORDER BY SlotDate, TRY_CONVERT(TIME, SlotTime)";
+
+                using (SqlDataAdapter adapter =
+                       new SqlDataAdapter(query, con))
+                {
+                    adapter.SelectCommand.Parameters.AddWithValue(
+                        "@DoctorId", doctorId);
+
+                    DataTable table = new DataTable();
+                    adapter.Fill(table);
+
+                    return table;
+                }
+            }
+        }
         public DataTable GetAll()
         {
             using (SqlConnection con = DatabaseConnection.GetConnection())

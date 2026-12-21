@@ -18,8 +18,79 @@ namespace MediBook
 
         private void btnSignup_Click(object sender, EventArgs e)
         {
-            // TODO: Sign up
-            MessageBox.Show("This action needs database logic. No changes were made.", "MediBook");
+            string name = txtFullName.Text.Trim();
+            string username = txtUsername.Text.Trim();
+            string phone = txtPhone.Text.Trim();
+            string email = txtEmail.Text.Trim();
+            string password = txtPassword.Text;
+            int age;
+
+            if (name == "" || username == "" || phone == "" ||
+                email == "" || cmbGender.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please fill in all fields.");
+                return;
+            }
+
+            if (!int.TryParse(txtAge.Text, out age) ||
+                age < 1 || age > 120)
+            {
+                MessageBox.Show("Enter a valid age between 1 and 120.");
+                return;
+            }
+
+            if (!System.Text.RegularExpressions.Regex.IsMatch(
+                phone, @"^01[0-9]{9}$"))
+            {
+                MessageBox.Show("Enter a valid phone number.");
+                return;
+            }
+
+            if (!System.Text.RegularExpressions.Regex.IsMatch(
+                email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            {
+                MessageBox.Show("Enter a valid email address.");
+                return;
+            }
+
+            if (password.Length < 6)
+            {
+                MessageBox.Show("Password must contain at least 6 characters.");
+                return;
+            }
+
+            if (password != txtConfirmPassword.Text)
+            {
+                MessageBox.Show("Passwords do not match.");
+                return;
+            }
+
+            try
+            {
+                UserRepository repository = new UserRepository();
+
+                repository.Register(username, password, name, age,
+                                    cmbGender.Text, phone, email);
+
+                MessageBox.Show("Registration successful!");
+
+                Close();
+            }
+            catch (System.Data.SqlClient.SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601)
+                {
+                    MessageBox.Show("Username already exists.");
+                }
+                else
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void lnkLogin_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

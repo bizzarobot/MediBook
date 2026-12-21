@@ -9,6 +9,9 @@ namespace MediBook
         public AdminForm()
         {
             InitializeComponent();
+            this.Load += LoadDashboard;
+            txtAppointmentSearch.TextChanged += FilterAppointments;
+            cmbStatusFilter.SelectedIndexChanged += FilterAppointments;
 
             dgvDoctors.CellClick += dgvDoctors_CellClick;
             dgvSlots.CellClick += dgvSlots_CellClick;
@@ -157,6 +160,27 @@ namespace MediBook
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             ShowSection(pnlDashboard, btnDashboard);
+            LoadDashboard(sender, e);
+        }
+
+        private void LoadDashboard(object sender, EventArgs e)
+        {
+            try
+            {
+                DashboardRepository repository = new DashboardRepository();
+
+                DataTable table = repository.GetCounts();
+                DataRow row = table.Rows[0];
+
+                lblDoctorCount.Text = row["DoctorCount"].ToString();
+                lblPatientCount.Text = row["PatientCount"].ToString();
+                lblAppointmentCount.Text = row["AppointmentCount"].ToString();
+                lblFreeSlotCount.Text = row["FreeSlotCount"].ToString();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void btnDoctors_Click(object sender, EventArgs e)
@@ -175,6 +199,60 @@ namespace MediBook
         private void btnAppointments_Click(object sender, EventArgs e)
         {
             ShowSection(pnlAppointments, btnAppointments);
+            LoadAppointments();
+        }
+
+        private void FilterAppointments(object sender, EventArgs e)
+        {
+            DataTable table = dgvAppointments.DataSource as DataTable;
+
+            if (table == null)
+            {
+                return;
+            }
+
+            string search = txtAppointmentSearch.Text.Trim()
+                .Replace("'", "''");
+
+            search = System.Text.RegularExpressions.Regex.Replace(
+                search, @"[\[\]%*]", "[$0]");
+
+            string filter =
+                "(PatientName LIKE '%" + search + "%' OR " +
+                "DoctorName LIKE '%" + search + "%')";
+
+            string status = cmbStatusFilter.Text;
+
+            if (status == "Booked" ||
+                status == "Cancelled" ||
+                status == "Completed")
+            {
+                filter += " AND Status = '" + status + "'";
+            }
+
+            table.DefaultView.RowFilter = filter;
+        }
+        private void LoadAppointments()
+        {
+            try
+            {
+                AppointmentRepository repository = new AppointmentRepository();
+
+                dgvAppointments.AutoGenerateColumns = false;
+
+                dgvAppointments.Columns[0].DataPropertyName = "AppointmentId";
+                dgvAppointments.Columns[1].DataPropertyName = "PatientName";
+                dgvAppointments.Columns[2].DataPropertyName = "DoctorName";
+                dgvAppointments.Columns[3].DataPropertyName = "SlotDate";
+                dgvAppointments.Columns[4].DataPropertyName = "SlotTime";
+                dgvAppointments.Columns[5].DataPropertyName = "Status";
+
+                dgvAppointments.DataSource = repository.GetAll();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
