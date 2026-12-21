@@ -69,10 +69,17 @@ namespace MediBook
             {
                 UserRepository repository = new UserRepository();
 
-                repository.Register(username, password, name, age,
-                                    cmbGender.Text, phone, email);
+                Patient patient = new Patient(
+    0, name, phone, age, cmbGender.Text, email);
 
-                MessageBox.Show("Registration successful!");
+                repository.Register(username, password,
+                                    patient.FullName, patient.Age,
+                                    patient.Gender, patient.Phone,
+                                    patient.Email);
+
+                Person person = patient;
+
+                MessageBox.Show(person.GetSummary() + "\nRegistration successful!");
 
                 Close();
             }

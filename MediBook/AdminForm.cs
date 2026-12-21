@@ -223,9 +223,9 @@ namespace MediBook
 
             string status = cmbStatusFilter.Text;
 
-            if (status == "Booked" ||
-                status == "Cancelled" ||
-                status == "Completed")
+            if (status == AppointmentStatus.Booked.ToString() ||
+                status == AppointmentStatus.Cancelled.ToString() ||
+                status == AppointmentStatus.Completed.ToString())
             {
                 filter += " AND Status = '" + status + "'";
             }
@@ -292,11 +292,14 @@ namespace MediBook
             {
                 DoctorRepository repository = new DoctorRepository();
 
-                repository.Add(name, specialty, phone, fee);
+                Doctor doctor = new Doctor(0, name, phone, specialty, fee);
 
+                repository.Add(doctor);
                 LoadDoctors();
 
-                MessageBox.Show("Doctor added successfully!");
+                Person person = doctor;
+
+                MessageBox.Show(person.GetSummary() + " added successfully!");
 
                 txtDoctorName.Clear();
                 txtSpecialty.Clear();
@@ -350,7 +353,10 @@ namespace MediBook
             {
                 DoctorRepository repository = new DoctorRepository();
 
-                repository.Update(doctorId, name, specialty, phone, fee);
+                Doctor doctor = new Doctor(
+     doctorId, name, phone, specialty, fee);
+
+                repository.Update(doctor);
 
                 LoadDoctors();
 
@@ -437,7 +443,9 @@ namespace MediBook
             {
                 SlotRepository repository = new SlotRepository();
 
-                repository.Add(doctorId, date, time);
+                Slot slot = new Slot(0, doctorId, date, time);
+
+                repository.Add(slot);
 
                 LoadSlots();
 
@@ -483,8 +491,10 @@ namespace MediBook
             {
                 SlotRepository repository = new SlotRepository();
 
-                bool updated = repository.Update(
-                    slotId, doctorId, date, time);
+                Slot slot = new Slot(slotId, doctorId, date, time);
+
+                bool updated = repository.Update(slot);
+               
 
                 if (updated)
                 {

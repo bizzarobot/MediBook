@@ -85,9 +85,9 @@ namespace MediBook
                 }
 
                 // Release the database connection before opening a dashboard.
-                if (role == "Admin")
+                if (role == UserRole.Admin.ToString())
                     OpenScreen(new AdminForm());
-                else if (role == "Patient")
+                else if (role == UserRole.Patient.ToString())
                     OpenScreen(new PatientForm(username));
                 else
                     MessageBox.Show("Unknown account role.");

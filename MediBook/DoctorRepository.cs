@@ -3,7 +3,7 @@ using System.Data.SqlClient;
 
 namespace MediBook
 {
-    internal class DoctorRepository
+    internal class DoctorRepository : ICrud<Doctor>
     {
         public DataTable GetAll()
         {
@@ -11,8 +11,7 @@ namespace MediBook
             {
                 string query = @"SELECT DoctorId, FullName,
                                  Specialty, Phone, Fee
-                                 FROM Doctors
-                                 ORDER BY DoctorId";
+                                 FROM Doctors ORDER BY DoctorId";
 
                 using (SqlDataAdapter adapter =
                        new SqlDataAdapter(query, con))
@@ -24,8 +23,7 @@ namespace MediBook
             }
         }
 
-        public void Add(string fullName, string specialty,
-                        string phone, decimal fee)
+        public void Add(Doctor doctor)
         {
             using (SqlConnection con = DatabaseConnection.GetConnection())
             {
@@ -38,20 +36,17 @@ namespace MediBook
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
-                    cmd.Parameters.AddWithValue("@FullName", fullName);
-                    cmd.Parameters.AddWithValue("@Specialty", specialty);
-                    cmd.Parameters.AddWithValue("@Phone", phone);
-                    cmd.Parameters.AddWithValue("@Fee", fee);
+                    cmd.Parameters.AddWithValue("@FullName", doctor.FullName);
+                    cmd.Parameters.AddWithValue("@Specialty", doctor.Specialty);
+                    cmd.Parameters.AddWithValue("@Phone", doctor.Phone);
+                    cmd.Parameters.AddWithValue("@Fee", doctor.Fee);
 
                     cmd.ExecuteNonQuery();
                 }
             }
         }
 
-        // NEW: Update Doctor
-
-        public void Update(int doctorId, string fullName,
-                           string specialty, string phone, decimal fee)
+        public bool Update(Doctor doctor)
         {
             using (SqlConnection con = DatabaseConnection.GetConnection())
             {
@@ -66,28 +61,31 @@ namespace MediBook
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
-                    cmd.Parameters.AddWithValue("@DoctorId", doctorId);
-                    cmd.Parameters.AddWithValue("@FullName", fullName);
-                    cmd.Parameters.AddWithValue("@Specialty", specialty);
-                    cmd.Parameters.AddWithValue("@Phone", phone);
-                    cmd.Parameters.AddWithValue("@Fee", fee);
+                    cmd.Parameters.AddWithValue("@DoctorId", doctor.Id);
+                    cmd.Parameters.AddWithValue("@FullName", doctor.FullName);
+                    cmd.Parameters.AddWithValue("@Specialty", doctor.Specialty);
+                    cmd.Parameters.AddWithValue("@Phone", doctor.Phone);
+                    cmd.Parameters.AddWithValue("@Fee", doctor.Fee);
 
-                    cmd.ExecuteNonQuery();
+                    return cmd.ExecuteNonQuery() > 0;
                 }
             }
         }
-        public void Delete(int doctorId)
+
+        public bool Delete(int id)
         {
             using (SqlConnection con = DatabaseConnection.GetConnection())
             {
                 con.Open();
 
-                string query = "DELETE FROM Doctors WHERE DoctorId = @DoctorId";
+                string query =
+                    "DELETE FROM Doctors WHERE DoctorId = @DoctorId";
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
-                    cmd.Parameters.AddWithValue("@DoctorId", doctorId);
-                    cmd.ExecuteNonQuery();
+                    cmd.Parameters.AddWithValue("@DoctorId", id);
+
+                    return cmd.ExecuteNonQuery() > 0;
                 }
             }
         }

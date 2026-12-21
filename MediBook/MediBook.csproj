@@ -54,13 +54,18 @@
     </Compile>
     <Compile Include="AppointmentRepository.cs" />
     <Compile Include="DashboardRepository.cs" />
+    <Compile Include="Doctor.cs" />
     <Compile Include="DoctorRepository.cs" />
+    <Compile Include="Enums.cs" />
+    <Compile Include="ICrud.cs" />
+    <Compile Include="Patient.cs" />
     <Compile Include="PatientForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="PatientForm.Designer.cs">
       <DependentUpon>PatientForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Person.cs" />
     <Compile Include="SignUpForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -76,6 +81,7 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Slot.cs" />
     <Compile Include="SlotRepository.cs" />
     <Compile Include="UserRepository.cs" />
     <EmbeddedResource Include="AdminForm.resx">
